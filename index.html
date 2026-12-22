@@ -16,7 +16,7 @@
 <dialog id="giftDialog" aria-label="Отримати подарунок">
 <button type="button" id="closeGift" aria-label="Закрити" title="Закрити">×</button>
 <form id="giftForm">
-<button class="primary" id="submit" type="submit" aria-label="Отримати подарунок і повідомити відправника">Отримати</button>
+<button class="primary" id="submit" type="submit" aria-label="Отримати подарунок і повідомити відправника">Отримати подарунок</button>
 <p id="message" role="alert"></p>
 </form>
 <p id="success" role="status" hidden></p>
@@ -128,7 +128,7 @@ form.addEventListener('submit',async e=>{
   const data=await res.json();if(!res.ok||data.ok!==true)throw Error(data.error||'Не вдалося повідомити відправника. Спробуй ще раз.');
   claimed=true;form.hidden=true;success.hidden=false;success.textContent='Очікуй на повідомлення';giftAction.hidden=true;
  }catch(err){msg.textContent=err.name==='AbortError'||err instanceof TypeError?'Не вдалося зв’язатися із сервером. Спробуй ще раз.':err.message||'Помилка надсилання.'}
- finally{clearTimeout(timeout);sending=false;btn.disabled=false;closeGift.disabled=false;btn.textContent='Отримати';if(claimed)closeGift.focus?.()}
+ finally{clearTimeout(timeout);sending=false;btn.disabled=false;closeGift.disabled=false;btn.textContent='Отримати подарунок';if(claimed)closeGift.focus?.()}
 });
 document.getElementById('restart').addEventListener('click',()=>{if(ready&&!dialog.open)reset()});document.getElementById('fs').addEventListener('click',async()=>{try{if(inTelegram){if(tg.isVersionAtLeast('8.0')&&tg.requestFullscreen){if(tg.isFullscreen)tg.exitFullscreen();else tg.requestFullscreen()}else tg.expand()}else if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch{}});
 window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&ready&&!dialog.open)reset()});document.addEventListener('visibilitychange',()=>last=null);
