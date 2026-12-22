@@ -107,7 +107,7 @@ function draw(){hit=[];ctx.drawImage(im.sky,0,0);
  }else giftAction.hidden=true;
 }
 function frame(now){if(last===null)last=now;let dt=Math.min(.05,(now-last)/1000);last=now;if(!dialog.open&&!document.hidden){update(dt);draw()}requestAnimationFrame(frame)}
-function openGift(){if(!ready||sending)return;msg.textContent='';form.hidden=claimed;success.hidden=!claimed;if(claimed)success.textContent='Дякую! Відправника повідомлено.';if(!dialog.open)dialog.showModal()}
+function openGift(){if(!ready||sending)return;msg.textContent='';form.hidden=claimed;success.hidden=!claimed;if(claimed)success.textContent='Дякую! Зачекай трохи...';if(!dialog.open)dialog.showModal()}
 canvas.addEventListener('click',e=>{if(!ready)return;let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;let g=[...hit].reverse().find(g=>x>=g.x-4&&x<=g.x+g.w+4&&y>=g.y-5&&y<=g.y+g.h+6);if(g)openGift()});
 giftAction.addEventListener('click',openGift);
 dialog.addEventListener('cancel',e=>{if(sending)e.preventDefault()});
@@ -122,7 +122,7 @@ form.addEventListener('submit',async e=>{
  try{
   const res=await fetch(GIFT_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'claim_gift',initData:tg.initData}),signal:controller.signal});
   const data=await res.json();if(!res.ok||data.ok!==true)throw Error(data.error||'Не вдалося повідомити відправника. Спробуй ще раз.');
-  claimed=true;form.hidden=true;success.hidden=false;success.textContent='Дякую! Відправника повідомлено.';giftAction.hidden=true;
+  claimed=true;form.hidden=true;success.hidden=false;success.textContent='Зачекай трохи...';giftAction.hidden=true;
  }catch(err){msg.textContent=err.name==='AbortError'||err instanceof TypeError?'Не вдалося зв’язатися із сервером. Спробуй ще раз.':err.message||'Помилка надсилання.'}
  finally{clearTimeout(timeout);sending=false;btn.disabled=false;btn.textContent='Отримати'}
 });
