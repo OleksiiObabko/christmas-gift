@@ -43,7 +43,7 @@ function poly(c,points){ctx.fillStyle=rgb(c);ctx.beginPath();ctx.moveTo(...point
 const glowCache=new Map();
 function glow(x,y,r,c,k=1){k=Math.round(k*5)/5;if(k<=0)return;const key=[r,...c,k].join(',');let a=glowCache.get(key);if(!a){a=document.createElement('canvas');a.width=a.height=r*2;let g=a.getContext('2d'),grad=g.createRadialGradient(r,r,0,r,r,r);grad.addColorStop(0,rgb(scale(c,k)));grad.addColorStop(.35,rgb(scale(c,k*.42)));grad.addColorStop(1,'#000');g.fillStyle=grad;g.fillRect(0,0,r*2,r*2);glowCache.set(key,a)}ctx.save();ctx.globalCompositeOperation='lighter';ctx.drawImage(a,Math.round(x-r),Math.round(y-r));ctx.restore()}
 const im={},pre=[[0,194,233],[1,212,236],[2,232,238],[3,254,237],[4,272,234],[5,288,232],[6,200,230],[7,242,231]].sort((a,b)=>a[2]-b[2]);
-const walk=[{key:'a',x0:-20,x1:156,t0:6.4,gift:8,landX:182,say:'Це тобі!',hold:16},{key:'b',x0:500,x1:326,t0:7.3,gift:9,landX:298,say:'З Різдвом!',hold:14}];
+const walk=[{key:'a',x0:-20,x1:156,t0:6.4,gift:8,landX:182,say:'Це тобі!',hold:16},{key:'b',x0:500,x1:326,t0:7.3,gift:9,landX:298,say:'Щасливого Різдва!',hold:14}];
 for(const w of walk){w.arr=w.t0+Math.abs(w.x1-w.x0)/40;w.th=w.arr+1.4;w.land=w.th+1}
 const CD=Math.max(...walk.map(w=>w.land))+1,FIN=CD+2.4;
 // Enable interaction only after the greeting has formed and the final heart fireworks have faded.
